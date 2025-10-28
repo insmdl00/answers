@@ -1,0 +1,32 @@
+\RequirePackage{graphicx}
+\RequirePackage{verbatim}
+\RequirePackage{xcolor}
+\RequirePackage{mdframed}
+\RequirePackage[normalem]{ulem}
+\RequirePackage{refcount}
+\RequirePackage{stringstrings}
+\RequirePackage{xstring}
+\RequirePackage{titlesec}
+\RequirePackage{hyperref}
+\RequirePackage{marginnote}
+
+\hypersetup{
+  colorlinks,
+  citecolor=violet,
+  linkcolor=red,
+  urlcolor=blue}
+\newcounter{reviewer}
+\newcounter{commentscounter}
+
+
+\titleclass{\reviewer}{straight}[\section]
+
+\titleformat{\reviewer}{\sffamily\normalsize\bfseries}{}{0em}{Reviewer  \thereviewer:~}
+\titlespacing*{\reviewer}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\newenvironment{Comment}{\begin{mdframed}[backgroundcolor=gray!20] \refstepcounter{commentscounter}
+ \textbf{Comment \thecommentscounter} \\}{ \end{mdframed}}
+\newenvironment{Answer}{\textit{Answer:} }{}
+
+\newcommand{\revref}[3]{
+\marginnote{\textcolor{red}{R\textsubscript{\ref{#1},\ref{#2}}}}\textcolor{blue}{\uline{#3}}
+} %% reviewer label, reviewer comments  and text
